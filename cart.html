@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Shopping Bag | YALLA® Streetwear</title>
+  <meta name="description" content="Review items in your shopping bag, apply discount codes, and proceed to secure express checkout." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#e2f163',
+              orange: '#ff5533',
+              dark: '#0a0b0e',
+              surface: '#12141a',
+              card: '#171922',
+              border: '#252a36'
+            }
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#0a0b0e] text-[#f5f6f8] font-body selection:bg-[#e2f163] selection:text-black">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="font-heading font-black text-2xl sm:text-3xl tracking-tighter text-white">
+          YALLA<span class="text-[#e2f163]">®</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 font-heading text-xs font-bold uppercase tracking-widest text-neutral-300">
+          <a href="index.html" class="hover:text-[#e2f163] transition">HOME</a>
+          <a href="shop.html" class="hover:text-[#e2f163] transition">SHOP ALL</a>
+          <a href="lookbook.html" class="hover:text-[#e2f163] transition">LOOKBOOK</a>
+          <a href="about.html" class="hover:text-[#e2f163] transition">ABOUT</a>
+          <a href="contact.html" class="hover:text-[#e2f163] transition">CONTACT</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="wishlist.html" class="p-2.5 text-neutral-300 hover:text-pink-400 rounded-xl transition relative">
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span class="wishlist-badge-count hidden absolute top-1 right-1 w-4 h-4 bg-pink-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center font-mono">0</span>
+          </a>
+          <a href="shop.html" class="px-4 py-2 bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-heading font-bold uppercase rounded-xl border border-neutral-700">
+            CONTINUE SHOPPING
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Cart Section -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 pb-6 border-b border-neutral-800">
+      <div>
+        <span class="text-xs font-mono uppercase text-[#e2f163] font-bold">CHECKOUT PREVIEW</span>
+        <h1 class="font-heading font-black text-3xl sm:text-4xl text-white mt-1">SHOPPING BAG</h1>
+      </div>
+      <button onclick="clearCart()" class="text-xs font-mono text-neutral-400 hover:text-red-400 underline">
+        Clear Entire Bag
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div id="cart-page-empty" class="hidden py-24 text-center">
+      <div class="w-20 h-20 mx-auto rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-600 text-3xl mb-4">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+      <h3 class="font-heading font-bold text-xl text-white mb-2">YOUR BAG IS CURRENTLY EMPTY</h3>
+      <p class="text-xs text-neutral-400 max-w-sm mx-auto mb-6">Discover the newest drops, heavyweight hoodies, and tactical cargowear.</p>
+      <a href="shop.html" class="inline-flex items-center gap-2 px-8 py-4 bg-[#e2f163] hover:bg-white text-black font-heading font-black text-xs uppercase tracking-widest rounded-xl transition">
+        EXPLORE THE CATALOG <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- Cart Layout with Items & Summary -->
+    <div id="cart-page-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-8 items-start">
+      
+      <!-- Left: Items List -->
+      <div class="lg:col-span-8 space-y-4">
+        <div id="cart-page-items" class="space-y-4">
+          <!-- Rendered dynamically by script -->
+        </div>
+
+        <div class="pt-4 flex justify-between items-center">
+          <a href="shop.html" class="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase text-neutral-400 hover:text-white transition">
+            <i class="fa-solid fa-arrow-left text-[10px]"></i> Continue Browsing Drops
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Summary Box -->
+      <div class="lg:col-span-4 bg-[#12141a] p-6 sm:p-8 rounded-3xl border border-neutral-800 space-y-6 sticky top-28">
+        <h3 class="font-heading font-black text-lg text-white uppercase tracking-wider">ORDER SUMMARY</h3>
+
+        <!-- Free Shipping Threshold -->
+        <div id="cart-page-shipping-progress" class="p-4 bg-neutral-900 rounded-2xl border border-neutral-800">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Voucher Input -->
+        <div class="space-y-2">
+          <label class="text-xs font-mono uppercase text-neutral-400 font-bold block">Promo Voucher Code</label>
+          <div class="flex gap-2">
+            <input id="cart-voucher-input" type="text" placeholder="e.g. YALLA20" class="flex-1 px-4 py-2.5 bg-neutral-900 border border-neutral-700 rounded-xl text-white text-xs font-mono uppercase focus:outline-none focus:border-[#e2f163]" />
+            <button onclick="applyCartVoucher()" class="px-4 py-2.5 bg-neutral-800 hover:bg-neutral-700 text-white font-heading font-bold text-xs uppercase rounded-xl border border-neutral-700 transition">
+              APPLY
+            </button>
+          </div>
+          <div id="cart-voucher-applied-tag" class="hidden text-xs text-lime-400 font-mono flex items-center gap-1.5 pt-1">
+            <i class="fa-solid fa-check"></i> <span id="cart-voucher-label">Promo Applied</span>
+          </div>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="space-y-3 pt-4 border-t border-neutral-800 text-xs">
+          <div class="flex justify-between text-neutral-400">
+            <span>Bag Subtotal</span>
+            <span id="cart-page-subtotal" class="font-mono text-white">$0.00</span>
+          </div>
+          <div id="cart-page-discount-row" class="hidden flex justify-between text-lime-400 font-medium">
+            <span>Discount</span>
+            <span id="cart-page-discount-val" class="font-mono">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-neutral-400">
+            <span>Estimated Shipping</span>
+            <span id="cart-page-shipping" class="font-mono text-white">Calculated next</span>
+          </div>
+          <div class="flex justify-between text-neutral-400">
+            <span>Estimated VAT / Tax (5%)</span>
+            <span id="cart-page-tax" class="font-mono text-white">$0.00</span>
+          </div>
+          <div class="flex justify-between text-white font-heading font-extrabold text-lg pt-3 border-t border-neutral-800">
+            <span>Estimated Total</span>
+            <span id="cart-page-total" class="text-[#e2f163]">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Checkout CTA Button -->
+        <a href="checkout.html" class="w-full py-4 bg-[#e2f163] hover:bg-white text-black font-heading font-black text-xs uppercase tracking-widest text-center rounded-xl transition shadow-xl shadow-[#e2f163]/15 flex items-center justify-center gap-2">
+          <span>PROCEED TO CHECKOUT</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <!-- Trust Badges -->
+        <div class="text-center pt-2 space-y-2">
+          <div class="flex items-center justify-center gap-3 text-lg text-neutral-500">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-apple-pay"></i>
+            <i class="fa-solid fa-lock text-sm"></i>
+          </div>
+          <p class="text-[10px] text-neutral-500 font-mono">256-Bit SSL Encrypted & Secure Checkout</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0c0d12] border-t border-neutral-800/80 py-12 text-xs text-neutral-400 text-center mt-20">
+    <div class="max-w-7xl mx-auto px-4 space-y-4">
+      <a href="index.html" class="font-heading font-black text-2xl text-white">YALLA<span class="text-[#e2f163]">®</span></a>
+      <p>© 2026 YALLA® CLOTHING CO. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let cartDiscountCode = '';
+
+    function renderCartPage() {
+      const itemsContainer = document.getElementById('cart-page-items');
+      const emptyState = document.getElementById('cart-page-empty');
+      const pageContent = document.getElementById('cart-page-content');
+      const subtotalEl = document.getElementById('cart-page-subtotal');
+      const shippingProgress = document.getElementById('cart-page-shipping-progress');
+      const taxEl = document.getElementById('cart-page-tax');
+      const totalEl = document.getElementById('cart-page-total');
+      const discountRow = document.getElementById('cart-page-discount-row');
+      const discountValEl = document.getElementById('cart-page-discount-val');
+
+      if (!itemsContainer) return;
+
+      if (yallaCart.length === 0) {
+        if (emptyState) emptyState.classList.remove('hidden');
+        if (pageContent) pageContent.classList.add('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+      if (pageContent) pageContent.classList.remove('hidden');
+
+      // Render Items
+      itemsContainer.innerHTML = yallaCart.map((item, idx) => `
+        <div class="p-4 sm:p-6 bg-[#12141a] rounded-2xl border border-neutral-800 flex flex-col sm:flex-row items-center gap-6">
+          <img src="${item.image}" alt="${item.name}" class="w-24 h-28 object-cover rounded-xl bg-neutral-900 flex-shrink-0" />
+          
+          <div class="flex-1 w-full flex flex-col justify-between">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] font-mono text-neutral-400 uppercase">${item.category}</span>
+                <h4 class="font-heading font-bold text-base text-white hover:text-[#e2f163] transition">
+                  <a href="product.html?id=${item.id}">${item.name}</a>
+                </h4>
+                <div class="text-xs text-neutral-400 font-mono mt-1 flex gap-2">
+                  <span class="bg-neutral-900 px-2 py-0.5 rounded border border-neutral-800 text-white">Size: ${item.size}</span>
+                  <span class="text-neutral-400">Color: ${item.color}</span>
+                </div>
+              </div>
+              <button onclick="removeFromCart(${idx})" class="p-2 text-neutral-500 hover:text-red-400 transition" title="Remove">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <div class="flex justify-between items-center mt-4 pt-4 border-t border-neutral-800/80">
+              <div class="flex items-center border border-neutral-700 bg-neutral-950 rounded-xl">
+                <button onclick="updateCartQuantity(${idx}, -1)" class="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-white">
+                  <i class="fa-solid fa-minus text-[10px]"></i>
+                </button>
+                <span class="w-8 text-center text-xs font-bold text-white">${item.quantity}</span>
+                <button onclick="updateCartQuantity(${idx}, 1)" class="w-8 h-8 flex items-center justify-center text-neutral-400 hover:text-white">
+                  <i class="fa-solid fa-plus text-[10px]"></i>
+                </button>
+              </div>
+
+              <div class="text-right">
+                <span class="text-xs text-neutral-500 font-mono block">${formatPrice(item.price)} each</span>
+                <span class="font-heading font-bold text-lg text-[#e2f163]">${formatPrice(item.price * item.quantity)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = getCartSubtotal();
+      let discountVal = 0;
+      if (cartDiscountCode === 'YALLA20') discountVal = subtotal * 0.20;
+      else if (cartDiscountCode === 'STREET10') discountVal = Math.min(subtotal, 10);
+
+      const taxable = Math.max(0, subtotal - discountVal);
+      const tax = taxable * 0.05;
+      const total = taxable + tax;
+
+      if (subtotalEl) subtotalEl.textContent = formatPrice(subtotal);
+      if (taxEl) taxEl.textContent = formatPrice(tax);
+      if (totalEl) totalEl.textContent = formatPrice(total);
+
+      if (discountVal > 0 && discountRow && discountValEl) {
+        discountRow.classList.remove('hidden');
+        discountValEl.textContent = `-${formatPrice(discountVal)}`;
+      } else if (discountRow) {
+        discountRow.classList.add('hidden');
+      }
+
+      // Free shipping progress
+      const threshold = 120;
+      const diff = threshold - subtotal;
+      const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+
+      if (shippingProgress) {
+        if (diff <= 0 || cartDiscountCode === 'FREESHIP') {
+          shippingProgress.innerHTML = `
+            <div class="text-xs text-[#e2f163] font-bold mb-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-truck-fast"></i> Unlocked FREE GLOBAL SHIPPING!
+            </div>
+            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-[#e2f163] h-full" style="width: 100%"></div>
+            </div>
+          `;
+        } else {
+          shippingProgress.innerHTML = `
+            <div class="text-xs text-neutral-400 mb-1.5 flex justify-between">
+              <span>Add <strong class="text-white">${formatPrice(diff)}</strong> for Free Shipping</span>
+              <span class="text-[#e2f163] font-mono">${pct}%</span>
+            </div>
+            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-[#e2f163] h-full" style="width: ${pct}%"></div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function applyCartVoucher() {
+      const code = document.getElementById('cart-voucher-input').value.trim().toUpperCase();
+      if (!code) return;
+
+      if (code === 'YALLA20' || code === 'FREESHIP' || code === 'STREET10') {
+        cartDiscountCode = code;
+        const tag = document.getElementById('cart-voucher-applied-tag');
+        const label = document.getElementById('cart-voucher-label');
+        if (tag) tag.classList.remove('hidden');
+        if (label) label.textContent = `Code ${code} Applied`;
+        showToast(`Promo code ${code} applied successfully!`);
+        renderCartPage();
+      } else {
+        showToast('Invalid promo code. Try YALLA20 or FREESHIP', 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartPage();
+    });
+  </script>
+</body>
+</html>

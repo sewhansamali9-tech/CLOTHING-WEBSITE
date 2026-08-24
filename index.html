@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YALLA® | Luxury Urban Streetwear & Contemporary Fashion</title>
+  <meta name="description" content="YALLA represents high-end urban streetwear, heavyweight organic cottons, and visionary silhouettes. Shop hoodies, graphic tees, cargo pants, and outerwear." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#e2f163',
+              orange: '#ff5533',
+              dark: '#0a0b0e',
+              surface: '#12141a',
+              card: '#171922',
+              border: '#252a36'
+            }
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#0a0b0e] text-[#f5f6f8] font-body selection:bg-[#e2f163] selection:text-black">
+
+  <!-- ================= TOP ANNOUNCEMENT TICKER ================= -->
+  <div class="bg-[#e2f163] text-black py-2 overflow-hidden text-xs font-mono font-black tracking-wider uppercase">
+    <div class="marquee-container">
+      <div class="marquee-content flex items-center gap-8">
+        <span>⚡ USE CODE <strong class="underline decoration-2">YALLA20</strong> FOR 20% OFF ALL DROPS</span>
+        <span>•</span>
+        <span>FREE GLOBAL EXPRESS SHIPPING ON ORDERS OVER $120</span>
+        <span>•</span>
+        <span>🔥 SS26 COLLECTION "NOCTURNAL DUST" IS LIVE</span>
+        <span>•</span>
+        <span>520 GSM HEAVYWEIGHT ORGANIC COTTONS</span>
+        <span>•</span>
+        <span>⚡ ETHICALLY CRAFTED IN LIMITED QUANTITIES</span>
+      </div>
+      <div class="marquee-content flex items-center gap-8" aria-hidden="true">
+        <span>⚡ USE CODE <strong class="underline decoration-2">YALLA20</strong> FOR 20% OFF ALL DROPS</span>
+        <span>•</span>
+        <span>FREE GLOBAL EXPRESS SHIPPING ON ORDERS OVER $120</span>
+        <span>•</span>
+        <span>🔥 SS26 COLLECTION "NOCTURNAL DUST" IS LIVE</span>
+        <span>•</span>
+        <span>520 GSM HEAVYWEIGHT ORGANIC COTTONS</span>
+        <span>•</span>
+        <span>⚡ ETHICALLY CRAFTED IN LIMITED QUANTITIES</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY MAIN NAVBAR ================= -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Left: Mobile Menu Toggle & Brand Logo -->
+        <div class="flex items-center gap-4">
+          <button onclick="toggleMobileNav()" class="lg:hidden p-2 text-neutral-300 hover:text-white transition">
+            <i class="fa-solid fa-bars-staggered text-xl"></i>
+          </button>
+
+          <a href="index.html" class="flex items-center gap-2 group">
+            <span class="font-heading font-black text-2xl sm:text-3xl tracking-tighter text-white group-hover:text-[#e2f163] transition duration-300">
+              YALLA<span class="text-[#e2f163]">®</span>
+            </span>
+            <span class="hidden sm:inline-block text-[10px] font-mono uppercase bg-neutral-800 text-neutral-300 px-2 py-0.5 rounded border border-neutral-700">
+              STUDIOS
+            </span>
+          </a>
+        </div>
+
+        <!-- Center: Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 font-heading text-xs font-bold uppercase tracking-widest text-neutral-300">
+          <a href="index.html" class="text-[#e2f163] transition flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#e2f163]"></span> HOME
+          </a>
+          <a href="shop.html" class="hover:text-[#e2f163] transition">SHOP ALL</a>
+          <a href="shop.html?category=hoodies" class="hover:text-[#e2f163] transition">HOODIES</a>
+          <a href="shop.html?category=tees" class="hover:text-[#e2f163] transition">TEES</a>
+          <a href="shop.html?category=pants" class="hover:text-[#e2f163] transition">CARGOS</a>
+          <a href="lookbook.html" class="hover:text-[#e2f163] transition">LOOKBOOK</a>
+          <a href="about.html" class="hover:text-[#e2f163] transition">ABOUT</a>
+          <a href="contact.html" class="hover:text-[#e2f163] transition">CONTACT</a>
+        </nav>
+
+        <!-- Right: Actions (Currency, Search, Wishlist, Cart) -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Currency Selector -->
+          <div class="hidden sm:flex items-center bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-1">
+            <select id="currency-selector" onchange="setCurrency(this.value)" class="bg-transparent text-xs font-mono font-bold text-neutral-300 focus:outline-none cursor-pointer">
+              <option value="USD" class="bg-neutral-900 text-white">USD ($)</option>
+              <option value="LKR" class="bg-neutral-900 text-white">LKR (Rs)</option>
+            </select>
+          </div>
+
+          <!-- Search Trigger Button -->
+          <button onclick="openSearchModal()" class="p-2.5 text-neutral-300 hover:text-white hover:bg-neutral-800 rounded-xl transition flex items-center gap-2" title="Search drops (Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            <span class="hidden xl:inline text-xs font-mono text-neutral-500 bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-800">⌘K</span>
+          </button>
+
+          <!-- Wishlist Badge Trigger -->
+          <a href="wishlist.html" class="p-2.5 text-neutral-300 hover:text-pink-400 hover:bg-neutral-800 rounded-xl transition relative" title="Wishlist">
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span class="wishlist-badge-count hidden absolute top-1 right-1 w-4 h-4 bg-pink-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center font-mono">0</span>
+          </a>
+
+          <!-- Cart Trigger Button -->
+          <button onclick="openCartDrawer()" class="px-3 sm:px-4 py-2.5 bg-[#e2f163] hover:bg-white text-black font-heading font-extrabold text-xs uppercase tracking-wider rounded-xl transition flex items-center gap-2 shadow-lg shadow-[#e2f163]/10">
+            <i class="fa-solid fa-bag-shopping text-sm"></i>
+            <span class="hidden sm:inline">BAG</span>
+            <span class="cart-badge-count px-1.5 py-0.2 bg-black text-white text-[10px] font-mono rounded-full font-bold">0</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
+  <div id="mobile-menu-backdrop" onclick="toggleMobileNav()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-80 bg-[#12141a] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out border-r border-neutral-800 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-neutral-800">
+        <span class="font-heading font-black text-2xl text-white">YALLA<span class="text-[#e2f163]">®</span></span>
+        <button onclick="toggleMobileNav()" class="p-2 text-neutral-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Currency Switcher Mobile -->
+      <div class="my-4 p-3 bg-neutral-900 rounded-xl border border-neutral-800 flex items-center justify-between">
+        <span class="text-xs font-mono text-neutral-400">CURRENCY</span>
+        <select id="currency-selector-mobile" onchange="setCurrency(this.value)" class="bg-neutral-800 text-xs font-mono font-bold text-white px-2 py-1 rounded border border-neutral-700 focus:outline-none">
+          <option value="USD">USD ($)</option>
+          <option value="LKR">LKR (Rs)</option>
+        </select>
+      </div>
+
+      <!-- Mobile Links -->
+      <nav class="space-y-4 font-heading text-sm font-bold uppercase tracking-wider mt-4">
+        <a href="index.html" class="block text-[#e2f163] py-2 border-b border-neutral-800/60">Home</a>
+        <a href="shop.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Shop All Catalog</a>
+        <a href="shop.html?category=hoodies" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Heavyweight Hoodies</a>
+        <a href="shop.html?category=tees" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Graphic & Boxy Tees</a>
+        <a href="shop.html?category=pants" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Tactical & Cargos</a>
+        <a href="shop.html?category=outerwear" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Bombers & Vests</a>
+        <a href="lookbook.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Lookbook SS26</a>
+        <a href="about.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Brand Story</a>
+        <a href="contact.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Contact & Support</a>
+        <a href="wishlist.html" class="block text-pink-400 hover:text-white py-2">Saved Wishlist</a>
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t border-neutral-800 text-xs text-neutral-500 font-mono">
+      <div class="flex gap-4 text-lg text-neutral-400 mb-3">
+        <a href="#" class="hover:text-[#e2f163]"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="hover:text-[#e2f163]"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="hover:text-[#e2f163]"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="hover:text-[#e2f163]"><i class="fa-brands fa-discord"></i></a>
+      </div>
+      <p>© 2026 YALLA CLOTHING CO. ALL RIGHTS RESERVED.</p>
+    </div>
+  </aside>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-grid-pattern py-16 lg:py-24">
+    <!-- Ambient Background Glows -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-[#e2f163]/15 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#ff5533]/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-[#e2f163] text-xs font-mono font-bold uppercase tracking-wider animate-pulse-subtle">
+            <span class="w-2 h-2 rounded-full bg-[#e2f163]"></span> DROP 01 // NOCTURNAL DUST SS26
+          </div>
+
+          <h1 class="font-heading font-black text-4xl sm:text-6xl xl:text-7xl leading-[1.05] tracking-tighter text-white">
+            REDEFINING <br />
+            <span class="text-gradient-lime">STREETWEAR</span> <br />
+            SILHOUETTES.
+          </h1>
+
+          <p class="text-neutral-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            Engineered for the relentless. Heavyweight 520 GSM organic French Terry, custom mineral vintage washes, and brutalist tailoring designed for high-stakes urban living.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="shop.html" class="px-8 py-4 bg-[#e2f163] hover:bg-white text-black font-heading font-black text-xs uppercase tracking-widest rounded-xl transition duration-300 flex items-center gap-3 shadow-xl shadow-[#e2f163]/15 glow-accent-hover">
+              <span>EXPLORE SS26 DROP</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="lookbook.html" class="px-8 py-4 bg-neutral-900/80 hover:bg-neutral-800 text-white font-heading font-bold text-xs uppercase tracking-widest rounded-xl border border-neutral-700 transition duration-300 flex items-center gap-2">
+              <i class="fa-solid fa-camera"></i>
+              <span>VIEW LOOKBOOK</span>
+            </a>
+          </div>
+
+          <!-- Feature Metric Badges -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-neutral-800/80 max-w-lg mx-auto lg:mx-0 text-left">
+            <div>
+              <div class="font-heading font-black text-xl sm:text-2xl text-white">520 GSM</div>
+              <div class="text-[11px] font-mono text-neutral-400 uppercase">Heavy Terry</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-xl sm:text-2xl text-[#e2f163]">1-OF-1</div>
+              <div class="text-[11px] font-mono text-neutral-400 uppercase">Acid Mineral Wash</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-xl sm:text-2xl text-white">100%</div>
+              <div class="text-[11px] font-mono text-neutral-400 uppercase">Ethical Craft</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Background decorative frames -->
+            <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#e2f163]/20 to-[#ff5533]/20 blur-xl opacity-70"></div>
+            
+            <div class="relative rounded-3xl overflow-hidden border border-neutral-800 bg-neutral-950 shadow-2xl aspect-[4/5] group">
+              <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=1000&q=80" alt="YALLA Streetwear Hero" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+
+              <!-- Floating Hotspot Card -->
+              <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-black/80 backdrop-blur-xl border border-white/15 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-mono uppercase text-[#e2f163] font-bold">CORE DROP HIGHLIGHT</span>
+                  <h4 class="font-heading font-bold text-sm text-white">YALLA 'OASIS' HOODIE</h4>
+                  <p class="text-xs text-neutral-400 font-mono">$88.00 USD // 520 GSM</p>
+                </div>
+                <a href="product.html?id=yalla-01" class="w-10 h-10 rounded-xl bg-[#e2f163] text-black flex items-center justify-center font-bold hover:bg-white transition">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST & VALUE PROP BANNER ================= -->
+  <section class="border-y border-neutral-800/80 bg-neutral-950/60 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center sm:text-left">
+        
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#e2f163] text-xl flex-shrink-0">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-xs uppercase text-white">Global Express</h4>
+            <p class="text-[11px] text-neutral-400">Free delivery on orders $120+</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#e2f163] text-xl flex-shrink-0">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-xs uppercase text-white">520 GSM Heavyweight</h4>
+            <p class="text-[11px] text-neutral-400">Custom milled organic cotton</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#e2f163] text-xl flex-shrink-0">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-xs uppercase text-white">Authentic Batches</h4>
+            <p class="text-[11px] text-neutral-400">Numbered limited edition runs</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#e2f163] text-xl flex-shrink-0">
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-xs uppercase text-white">30-Day Free Returns</h4>
+            <p class="text-[11px] text-neutral-400">Hassle-free global exchanges</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORY SPOTLIGHT ================= -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-[#e2f163] font-bold">COLLECTION ARCHIVE</span>
+        <h2 class="font-heading font-black text-3xl sm:text-4xl text-white mt-1">CURATED CATEGORIES</h2>
+      </div>
+      <a href="shop.html" class="text-xs font-heading font-bold uppercase tracking-wider text-neutral-400 hover:text-[#e2f163] flex items-center gap-2 transition">
+        View All Drops <i class="fa-solid fa-arrow-right text-[10px]"></i>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Category: Hoodies -->
+      <a href="shop.html?category=hoodies" class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-neutral-900 border border-neutral-800">
+        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Heavyweight Hoodies" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <span class="text-[10px] font-mono uppercase text-[#e2f163] font-bold">520 GSM TERRY</span>
+          <h3 class="font-heading font-bold text-xl text-white group-hover:text-[#e2f163] transition">HOODIES & SWEATS</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs text-neutral-300 font-semibold mt-2">
+            Explore 4 Styles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Category: Tees -->
+      <a href="shop.html?category=tees" class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-neutral-900 border border-neutral-800">
+        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" alt="Boxy Tees" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <span class="text-[10px] font-mono uppercase text-[#e2f163] font-bold">280 GSM MINERAL WASH</span>
+          <h3 class="font-heading font-bold text-xl text-white group-hover:text-[#e2f163] transition">OVERSIZED TEES</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs text-neutral-300 font-semibold mt-2">
+            Explore 3 Styles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Category: Pants -->
+      <a href="shop.html?category=pants" class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-neutral-900 border border-neutral-800">
+        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80" alt="Cargos & Pants" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <span class="text-[10px] font-mono uppercase text-[#e2f163] font-bold">TECHWEAR RIPSTOP</span>
+          <h3 class="font-heading font-bold text-xl text-white group-hover:text-[#e2f163] transition">CARGOS & PANTS</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs text-neutral-300 font-semibold mt-2">
+            Explore 3 Styles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Category: Outerwear -->
+      <a href="shop.html?category=outerwear" class="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-neutral-900 border border-neutral-800">
+        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80" alt="Tactical Outerwear" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <span class="text-[10px] font-mono uppercase text-[#e2f163] font-bold">WEATHERPROOF TECH</span>
+          <h3 class="font-heading font-bold text-xl text-white group-hover:text-[#e2f163] transition">OUTERWEAR & VESTS</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs text-neutral-300 font-semibold mt-2">
+            Explore 3 Styles <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ================= FEATURED DROPS SECTION ================= -->
+  <section class="py-16 bg-neutral-950/40 border-t border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-[#ff5533] font-bold">HOTTEST RELEASES</span>
+          <h2 class="font-heading font-black text-3xl sm:text-4xl text-white mt-1">FEATURED NEW DROPS</h2>
+        </div>
+        <div class="flex gap-2">
+          <a href="shop.html" class="px-5 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-xs font-heading font-bold uppercase tracking-wider rounded-xl border border-neutral-700 text-white transition">
+            View All Catalog
+          </a>
+        </div>
+      </div>
+
+      <!-- Dynamic Grid Loaded by script or initial markup -->
+      <div id="home-featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Products will be generated here -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EDITORIAL LOOKBOOK PROMO ================= -->
+  <section class="py-20 relative overflow-hidden bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-3xl overflow-hidden border border-neutral-800 bg-neutral-900">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          
+          <div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-between space-y-8">
+            <div class="space-y-4">
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#e2f163]">SS26 EDITORIAL LOOKBOOK</span>
+              <h2 class="font-heading font-black text-3xl sm:text-5xl text-white leading-tight">
+                THE NOCTURNAL DUST CAMPAIGN
+              </h2>
+              <p class="text-neutral-300 text-sm leading-relaxed">
+                Shot across the brutalist architectural landscapes at twilight. Discover how our signature drape, tactical accents, and muted desert palette come together in modern streetwear form.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 text-xs font-mono text-neutral-400">
+                <span>// PHOTOGRAPHED BY YALLA LABS</span>
+                <span>// TOKYO & DUBAI</span>
+              </div>
+              <div>
+                <a href="lookbook.html" class="inline-flex items-center gap-3 px-8 py-4 bg-[#e2f163] hover:bg-white text-black font-heading font-black text-xs uppercase tracking-widest rounded-xl transition">
+                  <span>DISCOVER THE FULL LOOKBOOK</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative min-h-[350px] lg:min-h-[500px]">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1200&q=80" alt="YALLA Lookbook Preview" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 lg:bg-gradient-to-r lg:from-neutral-900 lg:to-transparent"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BRAND MANIFESTO SECTION ================= -->
+  <section class="py-20 border-t border-neutral-800/80 bg-grid-pattern">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <span class="text-xs font-mono uppercase tracking-widest text-[#e2f163] font-bold">OUR PHILOSOPHY</span>
+      <h2 class="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+        "WE DO NOT MAKE CLOTHES TO BLEND IN. WE BUILD ARMOR FOR THE MODERN METROPOLIS."
+      </h2>
+      <p class="text-neutral-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        YALLA was founded on the intersection of heritage grit and futuristic minimalism. Every stitch is reinforced, every gram of fabric is measured, and every cut is engineered for uncompromising longevity.
+      </p>
+      <div class="pt-4">
+        <a href="about.html" class="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-widest text-[#e2f163] hover:text-white transition underline underline-offset-8">
+          READ THE FULL YALLA MANIFESTO <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS / SQUAD REVIEWS ================= -->
+  <section class="py-20 bg-neutral-950/60 border-t border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">VERIFIED REVIEWS</span>
+        <h2 class="font-heading font-black text-3xl sm:text-4xl text-white mt-1">VOICES OF THE SQUAD</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Reviews generated from YALLA_REVIEWS -->
+        <div class="p-6 bg-neutral-900/60 rounded-2xl border border-neutral-800 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex text-amber-400 text-xs gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed italic">
+              "The 520 GSM 'OASIS' Hoodie is genuinely the best heavyweight hoodie I've ever owned. The drape, the lack of drawstrings, and the spine print are insane quality."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-neutral-800/80">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover border border-neutral-700" />
+            <div>
+              <h5 class="text-xs font-bold text-white">Tariq Al-Mansoor <span class="text-lime-400 font-mono text-[10px]">✓ Verified</span></h5>
+              <span class="text-[11px] text-neutral-500 font-mono">@tariq.street</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 bg-neutral-900/60 rounded-2xl border border-neutral-800 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex text-amber-400 text-xs gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed italic">
+              "Shipping was super fast. The parachute cargo pants fit crazy good with chunky sneakers. Love what YALLA is doing with the streetwear scene!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-neutral-800/80">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover border border-neutral-700" />
+            <div>
+              <h5 class="text-xs font-bold text-white">Malik Fernando <span class="text-lime-400 font-mono text-[10px]">✓ Verified</span></h5>
+              <span class="text-[11px] text-neutral-500 font-mono">@malik_fdo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 bg-neutral-900/60 rounded-2xl border border-neutral-800 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex text-amber-400 text-xs gap-1">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed italic">
+              "Materials are 10/10. The acid wash on the Monolith tee is completely unique. Definitely ordering the bomber jacket next drop."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-neutral-800/80">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" class="w-10 h-10 rounded-full object-cover border border-neutral-700" />
+            <div>
+              <h5 class="text-xs font-bold text-white">Sarah Jenkins <span class="text-lime-400 font-mono text-[10px]">✓ Verified</span></h5>
+              <span class="text-[11px] text-neutral-500 font-mono">@sarah.kicks</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIP NEWSLETTER SIGNUP ================= -->
+  <section class="py-20 bg-neutral-950 border-t border-neutral-800 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+      <div class="inline-block p-3 rounded-2xl bg-[#e2f163]/10 text-[#e2f163] text-2xl mb-2">
+        <i class="fa-solid fa-envelope-open-text"></i>
+      </div>
+      <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">
+        ACCESS THE YALLA INNER CIRCLE
+      </h2>
+      <p class="text-neutral-400 text-xs sm:text-sm max-w-md mx-auto">
+        Be the first to access limited password-protected batch drops, private sample sales, and receive <strong>15% OFF</strong> your first drop order.
+      </p>
+
+      <form onsubmit="handleNewsletterSubmit(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3 pt-2">
+        <input type="email" required placeholder="Enter your email address..." class="flex-1 px-5 py-3.5 bg-neutral-900 border border-neutral-700 rounded-xl text-white text-xs font-medium focus:outline-none focus:border-[#e2f163]" />
+        <button type="submit" class="px-6 py-3.5 bg-[#e2f163] hover:bg-white text-black font-heading font-black text-xs uppercase tracking-wider rounded-xl transition shadow-lg shadow-[#e2f163]/10 flex-shrink-0">
+          JOIN NOW
+        </button>
+      </form>
+      <p class="text-[10px] text-neutral-500 font-mono">Zero spam. Unsubscribe with one click anytime.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-[#0c0d12] border-t border-neutral-800/80 pt-16 pb-12 text-xs text-neutral-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-neutral-800">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="inline-block font-heading font-black text-3xl text-white">
+            YALLA<span class="text-[#e2f163]">®</span>
+          </a>
+          <p class="text-neutral-400 text-xs leading-relaxed max-w-sm">
+            Contemporary luxury streetwear engineered with heavyweight organic fabrics, brutalist silhouettes, and uncompromising quality.
+          </p>
+          <div class="flex gap-4 text-base text-neutral-300 pt-2">
+            <a href="#" class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:text-[#e2f163] hover:border-[#e2f163] transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:text-[#e2f163] hover:border-[#e2f163] transition"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:text-[#e2f163] hover:border-[#e2f163] transition"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:text-[#e2f163] hover:border-[#e2f163] transition"><i class="fa-brands fa-discord"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 1: Shop Drops -->
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-xs uppercase tracking-wider">CATALOG</h4>
+          <ul class="space-y-2">
+            <li><a href="shop.html" class="hover:text-[#e2f163] transition">All Drops</a></li>
+            <li><a href="shop.html?category=hoodies" class="hover:text-[#e2f163] transition">Heavyweight Hoodies</a></li>
+            <li><a href="shop.html?category=tees" class="hover:text-[#e2f163] transition">Graphic & Boxy Tees</a></li>
+            <li><a href="shop.html?category=pants" class="hover:text-[#e2f163] transition">Tactical Cargos</a></li>
+            <li><a href="shop.html?category=outerwear" class="hover:text-[#e2f163] transition">Outerwear & Vests</a></li>
+            <li><a href="shop.html?category=accessories" class="hover:text-[#e2f163] transition">Accessories & Headwear</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Brand & Universe -->
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-xs uppercase tracking-wider">UNIVERSE</h4>
+          <ul class="space-y-2">
+            <li><a href="lookbook.html" class="hover:text-[#e2f163] transition">SS26 Lookbook</a></li>
+            <li><a href="about.html" class="hover:text-[#e2f163] transition">Brand Manifesto</a></li>
+            <li><a href="about.html#craftsmanship" class="hover:text-[#e2f163] transition">Fabric & Craft</a></li>
+            <li><a href="about.html#sustainability" class="hover:text-[#e2f163] transition">Sustainability</a></li>
+            <li><a href="wishlist.html" class="hover:text-[#e2f163] transition">Saved Wishlist</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Customer Care -->
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-xs uppercase tracking-wider">CUSTOMER CARE</h4>
+          <ul class="space-y-2">
+            <li><a href="contact.html" class="hover:text-[#e2f163] transition">Contact Support</a></li>
+            <li><a href="contact.html#faq" class="hover:text-[#e2f163] transition">Shipping & FAQ</a></li>
+            <li><a href="product.html?id=yalla-01#size-guide" class="hover:text-[#e2f163] transition">Size & Fit Guide</a></li>
+            <li><a href="cart.html" class="hover:text-[#e2f163] transition">Shopping Cart</a></li>
+            <li><a href="checkout.html" class="hover:text-[#e2f163] transition">Order Checkout</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono">
+        <p>© 2026 YALLA® CLOTHING CO. ALL RIGHTS RESERVED.</p>
+        <div class="flex items-center gap-4 text-lg text-neutral-500">
+          <i class="fa-brands fa-cc-visa hover:text-white transition"></i>
+          <i class="fa-brands fa-cc-mastercard hover:text-white transition"></i>
+          <i class="fa-brands fa-cc-amex hover:text-white transition"></i>
+          <i class="fa-brands fa-cc-apple-pay hover:text-white transition"></i>
+          <i class="fa-brands fa-cc-paypal hover:text-white transition"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= GLOBAL REUSABLE MODALS & DRAWERS ================= -->
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 invisible transition-all duration-300">
+    <div id="cart-drawer-backdrop" onclick="closeCartDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <div id="cart-drawer-panel" class="absolute top-0 right-0 bottom-0 w-full max-w-md bg-[#12141a] border-l border-neutral-800 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+      
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-neutral-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-[#e2f163]"></i>
+          <h3 class="font-heading font-black text-base text-white uppercase tracking-wider">YOUR SHOPPING BAG</h3>
+          <span id="cart-drawer-count" class="text-xs font-mono text-neutral-400 bg-neutral-900 px-2 py-0.5 rounded">0 items</span>
+        </div>
+        <button onclick="closeCartDrawer()" class="p-2 text-neutral-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Bar -->
+      <div id="cart-free-shipping-bar" class="px-5 py-3 bg-neutral-900/90 border-b border-neutral-800">
+        <!-- dynamically updated -->
+      </div>
+
+      <!-- Items List -->
+      <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-5 border-t border-neutral-800 bg-[#0e1015] space-y-3">
+        <div class="flex justify-between items-baseline">
+          <span class="text-xs font-mono uppercase text-neutral-400">Estimated Subtotal</span>
+          <span id="cart-drawer-subtotal" class="font-heading font-bold text-xl text-[#e2f163]">$0.00</span>
+        </div>
+        <p class="text-[10px] text-neutral-500 font-mono">Taxes & shipping calculated at checkout.</p>
+        
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="cart.html" onclick="closeCartDrawer()" class="py-3 bg-neutral-900 hover:bg-neutral-800 text-white text-center font-heading font-bold text-xs uppercase tracking-wider rounded-xl border border-neutral-700 transition">
+            View Bag
+          </a>
+          <a href="checkout.html" class="py-3 bg-[#e2f163] hover:bg-white text-black text-center font-heading font-extrabold text-xs uppercase tracking-wider rounded-xl transition shadow-lg shadow-[#e2f163]/10 flex items-center justify-center gap-1">
+            Checkout <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY MODAL -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-20 px-4">
+    <div class="fixed inset-0 bg-black/85 backdrop-blur-md" onclick="closeSearchModal()"></div>
+    <div class="relative w-full max-w-2xl bg-[#14161d] border border-neutral-700 rounded-2xl shadow-2xl overflow-hidden z-10">
+      <div class="p-4 border-b border-neutral-800 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-neutral-400"></i>
+        <input id="search-modal-input" oninput="handleSearchInput(event)" type="text" placeholder="Search by name, category, tag, fit (e.g. hoodie, cargo, mineral)..." class="flex-1 bg-transparent text-white text-sm focus:outline-none placeholder-neutral-500 font-medium" />
+        <button onclick="closeSearchModal()" class="text-xs font-mono bg-neutral-800 text-neutral-400 px-2 py-1 rounded hover:text-white">ESC</button>
+      </div>
+      <div id="search-modal-results" class="max-h-[65vh] overflow-y-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/85 backdrop-blur-md" onclick="closeQuickView()"></div>
+    <div class="relative w-full max-w-3xl bg-[#14161d] border border-neutral-700 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 text-neutral-400 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="quick-view-body">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Initializer for Homepage Featured Grid
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('home-featured-products');
+      if (container) {
+        const featured = YALLA_PRODUCTS.slice(0, 8);
+        container.innerHTML = featured.map(p => createProductCardHTML(p)).join('');
+        updateWishlistButtons();
+        updateAllPriceDisplays();
+      }
+    });
+  </script>
+</body>
+</html>

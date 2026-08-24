@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Drops | YALLA® Streetwear Catalog</title>
+  <meta name="description" content="Explore the full catalog of YALLA luxury streetwear. Filter by hoodies, oversized tees, cargo pants, outerwear, and accessories." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#e2f163',
+              orange: '#ff5533',
+              dark: '#0a0b0e',
+              surface: '#12141a',
+              card: '#171922',
+              border: '#252a36'
+            }
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#0a0b0e] text-[#f5f6f8] font-body selection:bg-[#e2f163] selection:text-black">
+
+  <!-- ================= TOP ANNOUNCEMENT TICKER ================= -->
+  <div class="bg-[#e2f163] text-black py-2 overflow-hidden text-xs font-mono font-black tracking-wider uppercase">
+    <div class="marquee-container">
+      <div class="marquee-content flex items-center gap-8">
+        <span>⚡ USE CODE <strong class="underline decoration-2">YALLA20</strong> FOR 20% OFF ALL DROPS</span>
+        <span>•</span>
+        <span>FREE GLOBAL EXPRESS SHIPPING ON ORDERS OVER $120</span>
+        <span>•</span>
+        <span>🔥 SS26 COLLECTION "NOCTURNAL DUST" IS LIVE</span>
+      </div>
+      <div class="marquee-content flex items-center gap-8" aria-hidden="true">
+        <span>⚡ USE CODE <strong class="underline decoration-2">YALLA20</strong> FOR 20% OFF ALL DROPS</span>
+        <span>•</span>
+        <span>FREE GLOBAL EXPRESS SHIPPING ON ORDERS OVER $120</span>
+        <span>•</span>
+        <span>🔥 SS26 COLLECTION "NOCTURNAL DUST" IS LIVE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN NAVBAR ================= -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Left: Mobile Menu Toggle & Brand Logo -->
+        <div class="flex items-center gap-4">
+          <button onclick="toggleMobileNav()" class="lg:hidden p-2 text-neutral-300 hover:text-white transition">
+            <i class="fa-solid fa-bars-staggered text-xl"></i>
+          </button>
+
+          <a href="index.html" class="flex items-center gap-2 group">
+            <span class="font-heading font-black text-2xl sm:text-3xl tracking-tighter text-white group-hover:text-[#e2f163] transition duration-300">
+              YALLA<span class="text-[#e2f163]">®</span>
+            </span>
+            <span class="hidden sm:inline-block text-[10px] font-mono uppercase bg-neutral-800 text-neutral-300 px-2 py-0.5 rounded border border-neutral-700">
+              CATALOG
+            </span>
+          </a>
+        </div>
+
+        <!-- Center: Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 font-heading text-xs font-bold uppercase tracking-widest text-neutral-300">
+          <a href="index.html" class="hover:text-[#e2f163] transition">HOME</a>
+          <a href="shop.html" class="text-[#e2f163] transition flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#e2f163]"></span> SHOP ALL
+          </a>
+          <a href="shop.html?category=hoodies" class="hover:text-[#e2f163] transition">HOODIES</a>
+          <a href="shop.html?category=tees" class="hover:text-[#e2f163] transition">TEES</a>
+          <a href="shop.html?category=pants" class="hover:text-[#e2f163] transition">CARGOS</a>
+          <a href="lookbook.html" class="hover:text-[#e2f163] transition">LOOKBOOK</a>
+          <a href="about.html" class="hover:text-[#e2f163] transition">ABOUT</a>
+          <a href="contact.html" class="hover:text-[#e2f163] transition">CONTACT</a>
+        </nav>
+
+        <!-- Right: Actions -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="hidden sm:flex items-center bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-1">
+            <select id="currency-selector" onchange="setCurrency(this.value)" class="bg-transparent text-xs font-mono font-bold text-neutral-300 focus:outline-none cursor-pointer">
+              <option value="USD" class="bg-neutral-900 text-white">USD ($)</option>
+              <option value="LKR" class="bg-neutral-900 text-white">LKR (Rs)</option>
+            </select>
+          </div>
+
+          <button onclick="openSearchModal()" class="p-2.5 text-neutral-300 hover:text-white hover:bg-neutral-800 rounded-xl transition">
+            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+          </button>
+
+          <a href="wishlist.html" class="p-2.5 text-neutral-300 hover:text-pink-400 hover:bg-neutral-800 rounded-xl transition relative">
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span class="wishlist-badge-count hidden absolute top-1 right-1 w-4 h-4 bg-pink-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center font-mono">0</span>
+          </a>
+
+          <button onclick="openCartDrawer()" class="px-3 sm:px-4 py-2.5 bg-[#e2f163] hover:bg-white text-black font-heading font-extrabold text-xs uppercase tracking-wider rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-sm"></i>
+            <span class="hidden sm:inline">BAG</span>
+            <span class="cart-badge-count px-1.5 py-0.2 bg-black text-white text-[10px] font-mono rounded-full font-bold">0</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER MENU ================= -->
+  <div id="mobile-menu-backdrop" onclick="toggleMobileNav()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-80 bg-[#12141a] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out border-r border-neutral-800 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-neutral-800">
+        <span class="font-heading font-black text-2xl text-white">YALLA<span class="text-[#e2f163]">®</span></span>
+        <button onclick="toggleMobileNav()" class="p-2 text-neutral-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <div class="my-4 p-3 bg-neutral-900 rounded-xl border border-neutral-800 flex items-center justify-between">
+        <span class="text-xs font-mono text-neutral-400">CURRENCY</span>
+        <select id="currency-selector-mobile" onchange="setCurrency(this.value)" class="bg-neutral-800 text-xs font-mono font-bold text-white px-2 py-1 rounded border border-neutral-700 focus:outline-none">
+          <option value="USD">USD ($)</option>
+          <option value="LKR">LKR (Rs)</option>
+        </select>
+      </div>
+
+      <nav class="space-y-4 font-heading text-sm font-bold uppercase tracking-wider mt-4">
+        <a href="index.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Home</a>
+        <a href="shop.html" class="block text-[#e2f163] py-2 border-b border-neutral-800/60">Shop All Catalog</a>
+        <a href="shop.html?category=hoodies" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Heavyweight Hoodies</a>
+        <a href="shop.html?category=tees" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Graphic & Boxy Tees</a>
+        <a href="shop.html?category=pants" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Tactical & Cargos</a>
+        <a href="shop.html?category=outerwear" class="block text-neutral-300 hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Bombers & Vests</a>
+        <a href="lookbook.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Lookbook SS26</a>
+        <a href="about.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Brand Story</a>
+        <a href="contact.html" class="block text-white hover:text-[#e2f163] py-2 border-b border-neutral-800/60">Contact & Support</a>
+        <a href="wishlist.html" class="block text-pink-400 hover:text-white py-2">Saved Wishlist</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- ================= SHOP HEADER BANNER ================= -->
+  <section class="py-12 bg-neutral-950 border-b border-neutral-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-2">
+            <a href="index.html" class="hover:text-white">HOME</a>
+            <span>/</span>
+            <span class="text-[#e2f163]">CATALOG</span>
+          </div>
+          <h1 class="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight">
+            THE ARCHIVE CATALOG
+          </h1>
+          <p class="text-neutral-400 text-xs sm:text-sm mt-1 max-w-lg">
+            Explore our permanent and limited-run silhouettes, crafted with custom 520 GSM loopback cotton and technical fabrics.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="shop-product-count" class="px-4 py-2 bg-neutral-900 text-neutral-300 font-mono text-xs font-bold rounded-xl border border-neutral-800">
+            12 Drops
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SHOP MAIN LAYOUT ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- ================= LEFT SIDEBAR FILTER ================= -->
+      <aside class="lg:col-span-3 space-y-8 bg-[#12141a]/90 p-6 rounded-2xl border border-neutral-800 sticky top-28">
+        
+        <!-- Header & Reset -->
+        <div class="flex items-center justify-between pb-4 border-b border-neutral-800">
+          <h3 class="font-heading font-bold text-xs uppercase tracking-widest text-white flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-[#e2f163]"></i> FILTER DROPS
+          </h3>
+          <button onclick="resetAllFilters()" class="text-[11px] font-mono text-neutral-400 hover:text-[#e2f163] underline">
+            Reset All
+          </button>
+        </div>
+
+        <!-- Categories -->
+        <div class="space-y-3">
+          <label class="text-xs font-mono uppercase tracking-wider text-neutral-400 block font-bold">Categories</label>
+          <div class="space-y-1 font-heading text-xs font-semibold">
+            <button onclick="setFilterCategory('all')" data-filter-category="all" class="w-full text-left px-3 py-2 rounded-xl transition flex justify-between items-center">
+              <span>All Drops</span>
+              <span class="font-mono text-[10px] opacity-70">12</span>
+            </button>
+            <button onclick="setFilterCategory('hoodies')" data-filter-category="hoodies" class="w-full text-left px-3 py-2 rounded-xl transition flex justify-between items-center text-neutral-400 hover:text-white">
+              <span>Heavyweight Hoodies</span>
+              <span class="font-mono text-[10px] opacity-70">2</span>
+            </button>
+            <button onclick="setFilterCategory('tees')" data-filter-category="tees" class="w-full text-left px-3 py-2 rounded-xl transition flex justify-between items-center text-neutral-400 hover:text-white">
+              <span>Boxy Graphic Tees</span>
+              <span class="font-mono text-[10px] opacity-70">2</span>
+            </button>
+            <button onclick="setFilterCategory('pants')" data-filter-category="pants" class="w-full text-left px-3 py-2 rounded-xl transition flex justify-between items-center text-neutral-400 hover:text-white">
+              <span>Cargo & Track Pants</span>
+              <span class="font-mono text-[10px] opacity-70">3</span>
+            </button>
+            <button onclick="setFilterCategory('outerwear')" data-filter-category="outerwear" class="w-full text-left px-3 py-2 rounded-xl transition flex justify-between items-center text-neutral-400 hover:text-white">
+              <span>Bombers & Vests</span>
+              <span class="font-mono text-[10px] opacity-70">3</span>
+            </button>
+            <button onclick="setFilterCategory('accessories')" data-filter-category="accessories" class="w-full text-left px-3 py-2 rounded-xl transition flex justify-between items-center text-neutral-400 hover:text-white">
+              <span>Accessories & Bags</span>
+              <span class="font-mono text-[10px] opacity-70">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Price Range Slider -->
+        <div class="space-y-3 pt-4 border-t border-neutral-800">
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-mono uppercase tracking-wider text-neutral-400 font-bold">Max Price</label>
+            <span id="price-slider-value" class="text-xs font-mono font-bold text-[#e2f163]">$250.00</span>
+          </div>
+          <input id="price-slider" type="range" min="20" max="250" step="5" value="250" class="w-full accent-[#e2f163] cursor-pointer" />
+          <div class="flex justify-between text-[10px] font-mono text-neutral-500">
+            <span>$20</span>
+            <span>$250</span>
+          </div>
+        </div>
+
+        <!-- Size Filter -->
+        <div class="space-y-3 pt-4 border-t border-neutral-800">
+          <label class="text-xs font-mono uppercase tracking-wider text-neutral-400 block font-bold">Filter By Size</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setFilterSize('S')" data-filter-size="S" class="py-2 rounded-xl border border-neutral-800 text-xs font-mono font-bold text-neutral-400 hover:border-neutral-600 transition">S</button>
+            <button onclick="setFilterSize('M')" data-filter-size="M" class="py-2 rounded-xl border border-neutral-800 text-xs font-mono font-bold text-neutral-400 hover:border-neutral-600 transition">M</button>
+            <button onclick="setFilterSize('L')" data-filter-size="L" class="py-2 rounded-xl border border-neutral-800 text-xs font-mono font-bold text-neutral-400 hover:border-neutral-600 transition">L</button>
+            <button onclick="setFilterSize('XL')" data-filter-size="XL" class="py-2 rounded-xl border border-neutral-800 text-xs font-mono font-bold text-neutral-400 hover:border-neutral-600 transition">XL</button>
+            <button onclick="setFilterSize('XXL')" data-filter-size="XXL" class="py-2 rounded-xl border border-neutral-800 text-xs font-mono font-bold text-neutral-400 hover:border-neutral-600 transition">XXL</button>
+            <button onclick="setFilterSize('ONE SIZE')" data-filter-size="ONE SIZE" class="py-2 rounded-xl border border-neutral-800 text-[10px] font-mono font-bold text-neutral-400 hover:border-neutral-600 transition">OS</button>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ================= MAIN PRODUCT LISTING ================= -->
+      <section class="lg:col-span-9 space-y-6">
+        
+        <!-- Controls Topbar -->
+        <div class="bg-[#12141a]/90 p-4 rounded-2xl border border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          
+          <!-- Live Search Filter -->
+          <div class="relative w-full sm:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 text-xs"></i>
+            <input id="shop-search-input" type="text" placeholder="Live search catalog..." class="w-full pl-9 pr-4 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-white focus:outline-none focus:border-[#e2f163] font-medium" />
+          </div>
+
+          <!-- Sort & View Controls -->
+          <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-mono uppercase text-neutral-400 hidden sm:inline">Sort:</span>
+              <select id="shop-sort-select" class="bg-neutral-900 text-xs font-mono font-bold text-white px-3 py-2 rounded-xl border border-neutral-800 focus:outline-none focus:border-[#e2f163] cursor-pointer">
+                <option value="featured">Featured Drops</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="newest">Newest Releases</option>
+              </select>
+            </div>
+
+            <!-- Grid vs List View -->
+            <div class="flex items-center bg-neutral-900 p-1 rounded-xl border border-neutral-800">
+              <button id="grid-view-btn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg text-[#e2f163] bg-neutral-800 transition" title="Grid View">
+                <i class="fa-solid fa-grip text-xs"></i>
+              </button>
+              <button id="list-view-btn" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-neutral-400 hover:text-white transition" title="List View">
+                <i class="fa-solid fa-list text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Product Grid Container (Populated by js/shop.js) -->
+        <div id="shop-product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Drops will render here -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-[#0c0d12] border-t border-neutral-800/80 pt-16 pb-12 text-xs text-neutral-400 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-neutral-800">
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="inline-block font-heading font-black text-3xl text-white">
+            YALLA<span class="text-[#e2f163]">®</span>
+          </a>
+          <p class="text-neutral-400 text-xs leading-relaxed max-w-sm">
+            Contemporary luxury streetwear engineered with heavyweight organic fabrics, brutalist silhouettes, and uncompromising quality.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-xs uppercase tracking-wider">CATALOG</h4>
+          <ul class="space-y-2">
+            <li><a href="shop.html" class="hover:text-[#e2f163] transition">All Drops</a></li>
+            <li><a href="shop.html?category=hoodies" class="hover:text-[#e2f163] transition">Heavyweight Hoodies</a></li>
+            <li><a href="shop.html?category=tees" class="hover:text-[#e2f163] transition">Graphic Tees</a></li>
+            <li><a href="shop.html?category=pants" class="hover:text-[#e2f163] transition">Tactical Cargos</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-xs uppercase tracking-wider">UNIVERSE</h4>
+          <ul class="space-y-2">
+            <li><a href="lookbook.html" class="hover:text-[#e2f163] transition">SS26 Lookbook</a></li>
+            <li><a href="about.html" class="hover:text-[#e2f163] transition">Brand Manifesto</a></li>
+            <li><a href="wishlist.html" class="hover:text-[#e2f163] transition">Saved Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-xs uppercase tracking-wider">CUSTOMER CARE</h4>
+          <ul class="space-y-2">
+            <li><a href="contact.html" class="hover:text-[#e2f163] transition">Contact Support</a></li>
+            <li><a href="contact.html#faq" class="hover:text-[#e2f163] transition">Shipping & Returns</a></li>
+            <li><a href="cart.html" class="hover:text-[#e2f163] transition">Shopping Cart</a></li>
+            <li><a href="checkout.html" class="hover:text-[#e2f163] transition">Checkout</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono">
+        <p>© 2026 YALLA® CLOTHING CO. ALL RIGHTS RESERVED.</p>
+        <div class="flex items-center gap-4 text-lg text-neutral-500">
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-brands fa-cc-apple-pay"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- REUSABLE CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 invisible transition-all duration-300">
+    <div id="cart-drawer-backdrop" onclick="closeCartDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <div id="cart-drawer-panel" class="absolute top-0 right-0 bottom-0 w-full max-w-md bg-[#12141a] border-l border-neutral-800 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+      <div class="p-5 border-b border-neutral-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-[#e2f163]"></i>
+          <h3 class="font-heading font-black text-base text-white uppercase tracking-wider">YOUR SHOPPING BAG</h3>
+          <span id="cart-drawer-count" class="text-xs font-mono text-neutral-400 bg-neutral-900 px-2 py-0.5 rounded">0 items</span>
+        </div>
+        <button onclick="closeCartDrawer()" class="p-2 text-neutral-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="cart-free-shipping-bar" class="px-5 py-3 bg-neutral-900/90 border-b border-neutral-800"></div>
+      <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t border-neutral-800 bg-[#0e1015] space-y-3">
+        <div class="flex justify-between items-baseline">
+          <span class="text-xs font-mono uppercase text-neutral-400">Estimated Subtotal</span>
+          <span id="cart-drawer-subtotal" class="font-heading font-bold text-xl text-[#e2f163]">$0.00</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="cart.html" onclick="closeCartDrawer()" class="py-3 bg-neutral-900 hover:bg-neutral-800 text-white text-center font-heading font-bold text-xs uppercase tracking-wider rounded-xl border border-neutral-700 transition">
+            View Bag
+          </a>
+          <a href="checkout.html" class="py-3 bg-[#e2f163] hover:bg-white text-black text-center font-heading font-extrabold text-xs uppercase tracking-wider rounded-xl transition">
+            Checkout
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY MODAL -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-20 px-4">
+    <div class="fixed inset-0 bg-black/85 backdrop-blur-md" onclick="closeSearchModal()"></div>
+    <div class="relative w-full max-w-2xl bg-[#14161d] border border-neutral-700 rounded-2xl shadow-2xl overflow-hidden z-10">
+      <div class="p-4 border-b border-neutral-800 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-neutral-400"></i>
+        <input id="search-modal-input" oninput="handleSearchInput(event)" type="text" placeholder="Search by name, category, tag..." class="flex-1 bg-transparent text-white text-sm focus:outline-none placeholder-neutral-500 font-medium" />
+        <button onclick="closeSearchModal()" class="text-xs font-mono bg-neutral-800 text-neutral-400 px-2 py-1 rounded">ESC</button>
+      </div>
+      <div id="search-modal-results" class="max-h-[65vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/85 backdrop-blur-md" onclick="closeQuickView()"></div>
+    <div class="relative w-full max-w-3xl bg-[#14161d] border border-neutral-700 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 text-neutral-400 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="quick-view-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
